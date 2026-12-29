@@ -1,0 +1,28 @@
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3 }
+@font-face { font-family: "Inconsolata"; src: url(fonts/inconsolata.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
+@font-face { font-family: "Inconsolata"; src: url(fonts/inconsolata-ext.woff2) format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3 }
+:root { --olive: #4a5414; --deep: #2c330a; --straw: #f0f6b0 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--olive); color: #fbfde8; font: 18px/1.52 "Instrument Sans", system-ui, sans-serif; overflow-wrap: anywhere }
+code, textarea, input, #row { font-family: "Inconsolata", ui-monospace, monospace } code { font-size: 1.04em; font-weight: 600 }
+header, main, footer { max-width: 1160px; margin: 0 auto; padding: 0 32px }
+h1 { font-size: clamp(38px, 7.4vw, 92px); line-height: 1; letter-spacing: -.05em; font-weight: 700; margin: 0; padding-top: 52px; text-wrap: balance }
+h2 { font-size: 34px; line-height: 1.12; letter-spacing: -.03em; font-weight: 700; margin: 0 0 14px; text-wrap: balance }
+p { max-width: 68ch; margin: 0 0 14px } strong { font-weight: 700; color: var(--straw) }
+.lead { font-size: 20px; max-width: 66ch; margin: 24px 0 0 }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--straw); outline-offset: 3px }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin-top: 42px } label { display: block; font-weight: 600; margin-bottom: 6px; line-height: 1.3 }
+textarea, input { width: 100%; display: block; border: 0; border-radius: 0; background: #fbfde8; color: var(--deep); margin: 0 }
+textarea { font-size: 19px; line-height: 1.4; padding: 14px 18px; resize: vertical } input { height: 66px; font-size: 30px; font-weight: 600; padding: 0 18px } #said { margin: 12px 0 0 }
+
+section { margin-top: 66px } .first { margin-top: 48px } .first h2 { font-size: 46px }
+#row { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 20px } #row span { flex: 0 1 85px; min-width: 40px; height: 104px; display: grid; place-items: center; background: var(--straw); color: var(--deep); font-size: 60px; font-weight: 700 } #row .off { background: none; border: 2px dashed var(--straw) }
+#hints { list-style: none; padding: 0; margin: 18px 0 0; max-width: 88ch } #hints li { margin-bottom: 8px }
+main > section:not(.first) > ul { padding-left: 22px; max-width: 78ch; margin: 0 } main > section:not(.first) > ul > li { margin-bottom: 9px }
+footer { padding-top: 60px; padding-bottom: 44px; font-size: 16px } footer p { max-width: none }
+
+@media (max-width: 860px) { h1 { padding-top: 34px } form { grid-template-columns: minmax(0, 1fr); margin-top: 28px } .first h2 { font-size: 32px } input { height: 56px; font-size: 24px } textarea { font-size: 17px } #row { gap: 4px } #row span { flex-basis: calc((100% - 20px) / 6); height: 62px; font-size: 38px } }
+@media (max-width: 420px) { body { font-size: 17px } header, main, footer { padding-left: 18px; padding-right: 18px } h2 { font-size: 28px } }

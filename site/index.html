@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MinusOne: how short may a password on your server really be?</title>
+<meta name="description" content="minlen = 12 in pwquality.conf can mean 8, because of a missing minus sign. Paste your settings and see the shortest password that passes.">
+<meta property="og:title" content="You asked for 12 characters. 8 are enough.">
+<meta property="og:description" content="Paste your password rules for Linux and see the shortest password that passes.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/minusone/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/minusone/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%234a5414'/%3E%3Cpath d='M3 6.5h10v3H3z' fill='%23f0f6b0'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>You asked for 12 characters. 8 are enough.</h1>
+  <p class="lead">Linux servers check new passwords with pam_pwquality. In its settings <code>dcredit = 1</code> does not ask for a digit. It makes every password with a digit one character shorter. Only <code>-1</code> asks for one.</p>
+</header>
+<main>
+  <form id="ask">
+    <div><label for="config">Your settings, from <code>/etc/security/pwquality.conf</code></label><textarea id="config" rows="9" spellcheck="false"></textarea></div>
+    <div><label for="try">Try a password, but not a real one</label><input id="try" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="said" aria-live="polite"></p></div>
+  </form>
+  <section class="first" aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <div id="row" aria-hidden="true"></div>
+    <p id="why"></p>
+    <ul id="hints"></ul>
+  </section>
+  <noscript><p>This page works it out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="easy">
+    <h2 id="easy">What is easy to miss</h2>
+    <ul>
+      <li><strong>One typing error switches off the rest.</strong> At a word that it does not know, the library stops reading. With <code>minlenght = 14</code> in the first line everything below is lost, and 8 characters are enough again.</li>
+      <li><strong>Bytes are counted, not characters.</strong> <code>ş</code>, <code>ü</code> and <code>é</code> count twice and an emoji four times. <code>şğöç</code> has 4 letters and passes as 8.</li>
+      <li><strong>root is only warned.</strong> If root sets a password for somebody, a bad one is taken, unless <code>enforce_for_root</code> is there.</li>
+      <li><strong>The line in <code>/etc/pam.d</code> wins.</strong> <code>minlen=8</code> behind <code>pam_pwquality.so</code> beats 14 in the file.</li>
+      <li><strong>Old passwords stay.</strong> The rules are for new ones only.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="fix">
+    <h2 id="fix">What to do</h2>
+    <ul>
+      <li><strong>Leave the credits at 0</strong>, or write them with a minus. Then <code>minlen</code> means what it says.</li>
+      <li><strong>Prefer length to signs.</strong> A long <code>minlen</code> helps more than one digit and one capital letter. NIST does not want rules about kinds of characters any more.</li>
+      <li><strong>Keep the dictionary on</strong>, and set <code>enforce_for_root</code>.</li>
+      <li><strong>Try it as an ordinary user</strong> after every change, with a password that must fail.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>The real library judged millions of random passwords with random settings, and this page has to give the same reason every time. <a href="https://github.com/cagri-yalcin/minusone#how-it-is-checked">See how it is checked</a>, or <a href="https://github.com/cagri-yalcin/minusone">let it read the settings of your server</a>.</p>
+  </section>
+</main>
+<footer><p>MinusOne is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
